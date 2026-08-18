@@ -23,7 +23,9 @@ export const SmoothScroll = () => {
       anchors: true,
     });
 
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis.on("scroll", () => {
+      ScrollTrigger.update();
+    });
 
     const update = (time: number) => {
       lenis.raf(time * 1000);
